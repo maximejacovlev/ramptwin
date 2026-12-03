@@ -1,0 +1,7 @@
+*.joblib
+docs/defense_kit_FR.md
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+src/defense_kit_template_FR.md

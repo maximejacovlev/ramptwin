@@ -1,0 +1,1 @@
+critical knockdown: 0.8201225286602186

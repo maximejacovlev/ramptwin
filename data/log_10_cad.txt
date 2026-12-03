@@ -1,0 +1,3 @@
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+CAD exported

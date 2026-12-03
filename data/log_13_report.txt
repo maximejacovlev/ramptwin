@@ -1,0 +1,21 @@
+note: Running TeX ...
+warning: ramptwin.tex:96: Underfull \vbox (badness 1931) has occurred while \output is active
+warning: ramptwin.tex:103: Underfull \hbox (badness 10000) in paragraph at lines 102--103
+warning: ramptwin.tex:103: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: ramptwin.tex:106: Underfull \hbox (badness 4328) in paragraph at lines 105--106
+warning: ramptwin.tex:106: Underfull \hbox (badness 2547) in paragraph at lines 105--106
+note: Rerunning TeX because "ramptwin.aux" changed ...
+warning: ramptwin.tex:96: Underfull \vbox (badness 1931) has occurred while \output is active
+warning: ramptwin.tex:103: Underfull \hbox (badness 10000) in paragraph at lines 102--103
+warning: ramptwin.tex:106: Underfull \hbox (badness 4328) in paragraph at lines 105--106
+warning: ramptwin.tex:106: Underfull \hbox (badness 2547) in paragraph at lines 105--106
+note: Rerunning TeX because "ramptwin.aux" changed ...
+warning: ramptwin.tex:96: Underfull \vbox (badness 1931) has occurred while \output is active
+warning: ramptwin.tex:103: Underfull \hbox (badness 10000) in paragraph at lines 102--103
+warning: ramptwin.tex:106: Underfull \hbox (badness 4328) in paragraph at lines 105--106
+warning: ramptwin.tex:106: Underfull \hbox (badness 2547) in paragraph at lines 105--106
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `ramptwin.pdf` (1.370844841003418 MiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+report/ramptwin.pdf built

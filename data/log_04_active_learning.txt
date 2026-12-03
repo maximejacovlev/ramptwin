@@ -1,0 +1,106 @@
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 7 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+80 min U 0.0029008491276529846
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 7 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+100 min U 0.014312646229238916
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+120 min U 0.00123273878104835
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+140 min U 0.002333008211998365
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+160 min U 0.003838035235901624
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+180 min U 0.009157331702246528
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+200 min U 0.008970270447016456
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+220 min U 0.08637944939050386
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+240 min U 0.39718408989213877
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+260 min U 0.9150493148679306
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+280 min U 0.9784192587120495
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+300 min U 1.7638433232564352
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+320 min U 1.6506425106890807
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+340 min U 2.209468185877112
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+360 min U 2.481056832676095
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+380 min U 2.7902595889734467
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+400 min U 3.4442398169696156
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 7 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+60 {'rmse': 0.7760615704875486, 'acc': 0.9466666666666667, 'rmse_near': 1.0197449354485881} {'rmse': 0.6389526507623196, 'acc': 0.98, 'rmse_near': 0.5920204591815162}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:445: ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may find a better value.
+  warnings.warn(
+100 {'rmse': 0.49676239447948434, 'acc': 0.99, 'rmse_near': 0.2990183930552781} {'rmse': 0.4651315016761676, 'acc': 0.99, 'rmse_near': 0.3852393730745213}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 2 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:445: ConvergenceWarning: The optimal value found for dimension 0 of parameter k2__noise_level is close to the specified lower bound 1e-08. Decreasing the bound and calling fit again may find a better value.
+  warnings.warn(
+140 {'rmse': 0.4048655243340698, 'acc': 0.99, 'rmse_near': 0.20656925792834976} {'rmse': 0.38592637616834824, 'acc': 0.99, 'rmse_near': 0.28208090505503436}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+180 {'rmse': 0.40115978280400616, 'acc': 0.9966666666666667, 'rmse_near': 0.16319565086275614} {'rmse': 0.29162577675732587, 'acc': 0.9833333333333333, 'rmse_near': 0.26895087501146425}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+220 {'rmse': 0.377470089367641, 'acc': 0.9966666666666667, 'rmse_near': 0.1313014863455872} {'rmse': 0.26967712907935104, 'acc': 0.9866666666666667, 'rmse_near': 0.19760297057328335}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 2 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+260 {'rmse': 0.35107841997224976, 'acc': 0.9966666666666667, 'rmse_near': 0.11857110379433637} {'rmse': 0.23706318643437047, 'acc': 0.9933333333333333, 'rmse_near': 0.14541768936912783}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+300 {'rmse': 0.34983873076942423, 'acc': 0.9966666666666667, 'rmse_near': 0.10834627570739379} {'rmse': 0.2153765406575665, 'acc': 0.99, 'rmse_near': 0.1518210875486085}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+340 {'rmse': 0.34758546748503083, 'acc': 0.9966666666666667, 'rmse_near': 0.09115679093517721} {'rmse': 0.20203078904588004, 'acc': 0.9933333333333333, 'rmse_near': 0.14607234310045297}
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+/Volumes/Xtra - MJ 1/Berkley/Mon dossier/Projets/.venv/lib/python3.14/site-packages/sklearn/gaussian_process/kernels.py:455: ConvergenceWarning: The optimal value found for dimension 1 of parameter k1__k2__length_scale is close to the specified upper bound 1000.0. Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+380 {'rmse': 0.3527923296436573, 'acc': 0.9966666666666667, 'rmse_near': 0.09389866311618791} {'rmse': 0.20944223307286547, 'acc': 0.9933333333333333, 'rmse_near': 0.13754597724915327}

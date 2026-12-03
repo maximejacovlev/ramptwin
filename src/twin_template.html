@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RampTwin</title>
+<style>
+:root{--ink:#1d2433;--muted:#5c677d;--line:#dde3ea;--bg:#f7f8fa;--card:#ffffff;--accent:#e4572e;--ok:#3bb273;--bad:#d62839;--blue:#2e86ab;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e8ecf2;--muted:#9aa5b8;--line:#2c3445;--bg:#121620;--card:#1a2030;}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+header{padding:28px 20px 8px;max-width:1150px;margin:auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px} h1 span{color:var(--accent)}
+header p{margin:0;color:var(--muted);max-width:760px}
+main{max-width:1150px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:330px 1fr;gap:18px}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px} label b{color:var(--ink);float:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.seg{display:flex;gap:6px} .seg button{flex:1;padding:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.presets{display:flex;gap:8px;margin-top:18px} .presets button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:13px}
+.presets button:hover{border-color:var(--accent)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:560px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.m .k{font-size:12px;color:var(--muted)} .m .v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums} .m .s{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+.ok{background:var(--ok)} .bad{background:var(--bad)} .warn{background:#f3a712}
+canvas{width:100%;height:340px;display:block}
+.right{display:flex;flex-direction:column;gap:14px}
+footer{max-width:1150px;margin:auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ramp<span>Twin</span> — digital twin of a modular quarter pipe</h1>
+  <p>Move the sliders: a Gaussian-process surrogate, trained on full physics simulations (laminated-plate finite elements, transient landing dynamics, lifetime reliability), answers instantly — with its own uncertainty.</p>
+</header>
+<main>
+  <section class="card">
+    <label>Deck species</label><select id="sp"></select>
+    <label>Deck thickness <b id="tv"></b></label><input id="t" type="range" min="9" max="27" step="0.5">
+    <label>Stud spacing along the curve <b id="sv"></b></label><input id="s" type="range" min="150" max="500" step="5">
+    <label>Stud depth (38 mm wide) <b id="hv"></b></label><input id="h" type="range" min="64" max="140" step="1">
+    <label>Number of ribs</label><div class="seg" id="nr"><button>2</button><button>3</button><button>4</button></div>
+    <div class="presets"><button id="pref">Conventional build</button><button id="prec">Recommended</button></div>
+  </section>
+  <section class="right">
+    <div class="metrics">
+      <div class="m"><div class="k">Lifetime reliability β</div><div class="v" id="beta"></div><div class="s" id="betas"></div></div>
+      <div class="m"><div class="k">Mass</div><div class="v" id="mass"></div><div class="s" id="massd"></div></div>
+      <div class="m"><div class="k">Deflection, design landing</div><div class="v" id="w"></div><div class="s" id="ws"></div></div>
+      <div class="m"><div class="k">First deck frequency</div><div class="v" id="f1"></div><div class="s">higher = less "hollow"</div></div>
+      <div class="m"><div class="k">Fatigue damage (Miner)</div><div class="v" id="D"></div><div class="s" id="Ds"></div></div>
+      <div class="m"><div class="k">Wood volume</div><div class="v" id="vol"></div><div class="s" id="vold"></div></div>
+    </div>
+    <div class="card">
+      <canvas id="cv"></canvas>
+      <div class="legend"><span><i style="background:#8d99ae"></i>designs verified by full physics</span><span><i style="background:var(--ink)"></i>conventional</span><span><i style="background:var(--accent)"></i>recommended</span><span><i style="background:var(--blue)"></i>your design (±2σ)</span></div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+/*__PAYLOAD__*/
+const C = PAYLOAD.const;
+function f32(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer);}
+const GP={};for(const [k,g] of Object.entries(PAYLOAD.gp)){GP[k]={...g,X:f32(g.X),alpha:f32(g.alpha),L:g.L?f32(g.L):null};}
+function feat(st){return C.species.map(s=>s===st.sp?1:0).concat([st.t,st.s/1000,st.nr,st.h]);}
+function gpPredict(g,x,std){
+  const d=g.d,n=g.n,xs=x.map((v,i)=>(v-g.x_mean[i])/g.x_scale[i]);const k=new Float64Array(n);
+  for(let j=0;j<n;j++){let r2=0;for(let i=0;i<d;i++){const u=(xs[i]-g.X[j*d+i])/g.ls[i];r2+=u*u;}const r=Math.sqrt(5*r2);k[j]=g.const*(1+r+r*r/3)*Math.exp(-r);}
+  let mu=0;for(let j=0;j<n;j++)mu+=k[j]*g.alpha[j];mu=mu*g.y_sd+g.y_mean;
+  if(!std||!g.L)return [mu,0];
+  const v=new Float64Array(n);for(let i=0;i<n;i++){let s=k[i];for(let j=0;j<i;j++)s-=g.L[i*n+j]*v[j];v[i]=s/g.L[i*n+i];}
+  let vv=0;for(let i=0;i<n;i++)vv+=v[i]*v[i];return [mu,Math.sqrt(Math.max(g.const+g.noise-vv,0))*g.y_sd];
+}
+function boq(st){const ns=Math.floor(C.arc/(st.s/1000))+1+2,sl=C.W-st.nr*C.rib_t;
+  const vd=(C.arc+C.platform)*C.W*st.t/1000,vs=ns*C.stud_w*(st.h/1000)*sl,vr=st.nr*C.rib_area*C.rib_t;
+  return {mass:vd*C.rho[st.sp]+vs*C.rho_stud+vr*C.rho_rib+C.m_coping,vol:vd+vs+vr};}
+const st={sp:'yellow_birch',t:18,s:200,h:89,nr:3};
+function fromDesign(d){return {sp:d.species,t:d.t_deck*1000,s:d.stud_spacing*1000,h:d.stud_depth*1000,nr:d.n_ribs};}
+const $=id=>document.getElementById(id);
+C.species.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=C.labels[s];$('sp').appendChild(o);});
+const refB=boq(fromDesign(PAYLOAD.reference));
+function sync(){$('sp').value=st.sp;$('t').value=st.t;$('s').value=st.s;$('h').value=st.h;
+  [...$('nr').children].forEach(b=>b.classList.toggle('on',+b.textContent===st.nr));update();}
+function update(){
+  $('tv').textContent=(+st.t).toFixed(1)+' mm';$('sv').textContent=Math.round(st.s)+' mm';$('hv').textContent=Math.round(st.h)+' mm';
+  const x=feat(st);const [b,bs]=gpPredict(GP.beta,x,true);const [lw]=gpPredict(GP.log_w,x);const [f]=gpPredict(GP.f1,x);const [lD]=gpPredict(GP.log_D,x);
+  const q=boq(st);const w=Math.pow(10,lw),D=Math.pow(10,lD);
+  const lcb=b-1.645*bs;
+  $('beta').textContent=Math.min(b,8).toFixed(2);
+  $('betas').innerHTML=`±${(2*bs).toFixed(2)} (2σ) &nbsp; `+(lcb>=C.beta_target?'<span class="badge ok">safe</span>':(b>=C.beta_target?'<span class="badge warn">uncertain</span>':'<span class="badge bad">below target</span>'));
+  $('mass').textContent=q.mass.toFixed(1)+' kg';const dm=100*(q.mass/refB.mass-1);$('massd').textContent=(dm>0?'+':'')+dm.toFixed(0)+' % vs conventional';
+  $('w').textContent=(w*1000).toFixed(2)+' mm';$('ws').innerHTML=w<=C.w_limit?'<span class="badge ok">≤ '+C.w_limit*1000+' mm</span>':'<span class="badge bad">too soft</span>';
+  $('f1').textContent=Math.round(f)+' Hz';
+  $('D').textContent=D<1e-3?D.toExponential(1):D.toFixed(3);$('Ds').innerHTML=D<=1?'<span class="badge ok">≤ 1 over '+(C.n_landings/1000)+'k landings</span>':'<span class="badge bad">fatigue failure</span>';
+  $('vol').textContent=(q.vol*1000).toFixed(0)+' L';const dv=100*(q.vol/refB.vol-1);$('vold').textContent=(dv>0?'+':'')+dv.toFixed(0)+' % vs conventional';
+  draw(q.mass,b,bs);
+}
+function draw(m,b,bs){
+  const cv=$('cv'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+  const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink'),line=cs.getPropertyValue('--line'),muted=cs.getPropertyValue('--muted');
+  const pts=PAYLOAD.verified;const ms=pts.map(p=>p.mass).concat([PAYLOAD.reference.mass,m]);
+  const x0=Math.min(...ms)*0.95,x1=Math.max(...ms)*1.05,y0=-1,y1=8.5,L=46,R=12,T=12,B=36;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-Math.max(y0,Math.min(y1,v)))/(y1-y0)*(H-T-B);
+  g.strokeStyle=line;g.fillStyle=muted;g.font='11px sans-serif';g.lineWidth=1;
+  for(let v=0;v<=8;v+=2){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.fillText(v,L-18,Y(v)+4);}
+  const step=Math.max(5,Math.round((x1-x0)/6/5)*5);for(let v=Math.ceil(x0/step)*step;v<x1;v+=step){g.fillText(v+' kg',X(v)-14,H-B+16);}
+  g.fillText('mass',W-R-28,H-6);g.save();g.translate(12,T+60);g.rotate(-Math.PI/2);g.fillText('reliability β',0,0);g.restore();
+  g.setLineDash([5,4]);g.strokeStyle=ink;g.beginPath();g.moveTo(L,Y(C.beta_target));g.lineTo(W-R,Y(C.beta_target));g.stroke();g.setLineDash([]);
+  g.fillStyle=ink;g.fillText('target β = '+C.beta_target,W-R-80,Y(C.beta_target)-5);
+  pts.forEach(p=>{g.fillStyle='#8d99ae';g.beginPath();g.arc(X(p.mass),Y(p.beta),3.2,0,7);g.fill();});
+  const r=PAYLOAD.reference,c=PAYLOAD.recommended;
+  g.fillStyle=ink;g.fillRect(X(r.mass)-5,Y(r.beta)-5,10,10);
+  g.fillStyle=cs.getPropertyValue('--accent');star(g,X(c.mass),Y(c.beta),9);
+  g.strokeStyle=cs.getPropertyValue('--blue');g.lineWidth=2;g.beginPath();g.moveTo(X(m),Y(b-2*bs));g.lineTo(X(m),Y(b+2*bs));g.stroke();
+  g.fillStyle=cs.getPropertyValue('--blue');g.beginPath();g.arc(X(m),Y(b),6,0,7);g.fill();
+}
+function star(g,x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;g.lineTo(x+rr*Math.cos(a),y-rr*Math.sin(a));}g.closePath();g.fill();}
+$('sp').onchange=e=>{st.sp=e.target.value;update();};
+$('t').oninput=e=>{st.t=+e.target.value;update();};$('s').oninput=e=>{st.s=+e.target.value;update();};$('h').oninput=e=>{st.h=+e.target.value;update();};
+[...$('nr').children].forEach(b=>b.onclick=()=>{st.nr=+b.textContent;sync();});
+$('pref').onclick=()=>{Object.assign(st,fromDesign(PAYLOAD.reference));sync();};
+$('prec').onclick=()=>{Object.assign(st,fromDesign(PAYLOAD.recommended));sync();};
+window.onresize=update;
+const mb=PAYLOAD.metrics.beta;
+$('foot').innerHTML=`Surrogate: Gaussian process (Matérn 5/2) trained on full-physics simulations; ${PAYLOAD.n_phys} physics runs in total. On held-out designs: R² = ${mb.gp_r2.toFixed(3)} for β, safe/unsafe classification ${(100*mb.gp_class_acc).toFixed(1)} %. β accounts for wood-strength scatter, skater mass, drop height and leg stiffness over ${C.n_landings.toLocaleString('en')} landings; it is a model result under stated assumptions (see the report), not a certification.`;
+Object.assign(st,fromDesign(PAYLOAD.recommended));sync();
+</script>
+</body>
+</html>

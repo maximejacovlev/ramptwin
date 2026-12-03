@@ -1,0 +1,12 @@
+part,material,qty,size
+Rib (couple),18 mm birch plywood,2,"profile 2.197 x 1.200 m, template cad/rib_template.dxf"
+"Stud T01 (transition, laid flat on the floor)",38 x 140 mm Douglas-fir,1,"1164 mm long, at 545 mm along the curve (17.4 deg)"
+Stud T02 (transition),38 x 140 mm Douglas-fir,1,"1164 mm long, at 920 mm along the curve (29.3 deg)"
+Stud T03 (transition),38 x 140 mm Douglas-fir,1,"1164 mm long, at 1295 mm along the curve (41.2 deg)"
+Stud T04 (transition),38 x 140 mm Douglas-fir,1,"1164 mm long, at 1670 mm along the curve (53.2 deg)"
+Stud T05 (transition),38 x 140 mm Douglas-fir,1,"1164 mm long, at 2045 mm along the curve (65.1 deg)"
+Stud platform front (behind coping),38 x 140 mm Douglas-fir,1,1164 mm long
+Stud platform rear,38 x 140 mm Douglas-fir,1,1164 mm long
+"Deck, transition","21 mm Yellow birch plywood, face grain across the studs",1,2216 x 1200 mm (joint on a stud if two pieces)
+"Deck, platform",21 mm Yellow birch plywood,1,500 x 1200 mm
+Coping,"steel pipe OD 60.3 mm, wall 3.9 mm",1,1200 mm long

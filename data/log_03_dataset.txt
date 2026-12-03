@@ -1,0 +1,2 @@
+test_set 300 designs in 1322 s; errors: 0
+random_set 400 designs in 1492 s; errors: 0

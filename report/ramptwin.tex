@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=1.7cm,columnsep=0.6cm]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,xcolor,hyperref,caption,siunitx,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{accent}{HTML}{E4572E}\definecolor{ink}{HTML}{1D2433}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=ink}
+\captionsetup{font=small,labelfont=bf}
+\input{macros.tex}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dblfloatpagefraction}{0.85}\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}
+\title{\vspace{-1.2cm}\textbf{RampTwin: simulation-driven, reliability-based design\\of a modular skate ramp with a Gaussian-process digital twin}}
+\author{Maxime Jacovlev}
+\date{December 2026}
+\begin{document}
+\twocolumn[\maketitle\vspace{-0.6cm}
+\begin{abstract}
+How light can a wooden quarter pipe be while remaining safe for thousands of landings? I built a verified, multi-fidelity chain of models for a $1.2\times1.2$~m modular quarter pipe: an orthotropic laminated-plate finite-element model of the plywood deck (checked against the Navier series, and corrected for rolling shear with a 3D solid model in which every veneer is meshed), a transient model of a skater landing on the flexible deck, a lifetime reliability analysis that combines wood-strength scatter with uncertain skaters and drop heights, and a fatigue check. I ran \NTotal{} full-physics simulations, trained a Gaussian-process surrogate (the ``digital twin'') with active learning, and optimised mass, wood volume and reliability with NSGA-II. Every proposed design was re-checked with the full physics. At the same or a higher lifetime reliability index than a conventional build ($\beta=\RecBeta$ vs \RefBeta), the recommended design (\RecDesign) is \MassSave\,\% lighter and uses \WoodSave\,\% less wood. If the reliability is only required to meet the target $\beta=\BetaT$, the mass saving reaches \LightMassSave\,\%. The sensitivity study shows that this second option leaves too little margin for real, imperfect plywood, which is why I recommend the first. The code, data and an interactive twin are fully reproducible.
+\end{abstract}\vspace{0.4cm}]
+
+\section{Problem}
+A modular quarter pipe is a curved plywood deck screwed onto studs, which are themselves fixed between plywood ribs (Fig.~\ref{fig:cad}). DIY builds follow rules of thumb (about 18~mm plywood, studs every 200~mm). They do not tell you how much margin you have, or what you can safely remove. The question is a design trade-off: \emph{minimise mass and material while guaranteeing a target reliability over the life of the ramp}. The design variables are the deck species (4 species) and thickness (9--27~mm), the stud spacing (150--500~mm) and depth (64--140~mm), and the number of ribs (2--4).
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.49\linewidth]{cad_recommended.png}\hfill
+\includegraphics[width=0.49\linewidth]{cad_recommended_frame.png}
+\caption{Parametric CAD (CadQuery) of the recommended design, regenerated from the design vector, with STEP/STL/DXF exports.}\label{fig:cad}
+\end{figure}
+
+\section{Models and verification}
+\paragraph{Plywood.} Each veneer is an orthotropic layer (L, T in plane; R through the thickness), with clear-wood properties from the USDA \emph{Wood Handbook} (Tables 5-1, 5-2, 5-3a). The bending stiffness $\mathbf{D}$ follows from Classical Lamination Theory. Failure is first-ply failure along the grain (max-stress criterion against the modulus of rupture).
+
+\paragraph{Deck (2D).} Kirchhoff plate, Morley elements, continuous over the grid of studs and ribs, loaded by the two wheels of one truck ($20\times30$~mm contact patches) at the centre of the critical bay. Against the Navier solution of an orthotropic simply supported bay, the finest mesh is within \PlateWErr\,\% (deflection) and \PlateFIErr\,\% (peak ply stress). The mesh used in the design study is within \PlateProdWErr\,\% and \PlateProdFIErr\,\%, and within \PlateFErr\,\% on the first frequency. The original 1D beam-strip model, exact against beam theory (\BeamErr\,\%), predicts only \StripRatio{} times the plate stress for the same wheel load. It assumes that the whole bay width carries the load, whereas a wheel load concentrates under the wheels. That non-conservative error is why I moved to a plate.
+
+\paragraph{3D check.} A solid model meshes every veneer with quadratic hexahedra and includes the very low rolling-shear modulus $G_{RT}$ of the cross plies. It deflects \SolidShear\,\% more than the Kirchhoff plate. When transverse shear is made rigid, the gap falls to \SolidKirch\,\%. This shows that lamination theory is correct and that the remaining gap is shear deformation, which the plate model neglects (Fig.~\ref{fig:ver}). The 3D peak ply stress is \SolidStress\,\% higher than the plate value, a local effect under the contact patch.
+
+\paragraph{Multi-fidelity correction: what the 3D check changed.} My first optimisation used the uncorrected plate. It recommended a 27~mm Sitka-spruce deck on 2 ribs. The 3D check of that design showed \FirstSolidW\,\% more deflection than the plate, because spruce has a rolling-shear modulus of only 0.3\,\% of $E_L$ and the deck was thick. On the 18~mm birch verification bay, the plate was off by \SolidShear\,\% in deflection; on the thick softwood decks the optimiser favoured, the error was much larger. An optimiser exploits the weak spots of its model. I therefore ran the 3D model and the plate on \NBays{} Latin-hypercube deck bays and trained a GP on the ratios $c_w=w_{3D}/w_{plate}$ and $c_s=\sigma_{3D}/\sigma_{plate}$ (tension face ply). On held-out bays, the correction is accurate to \CwErr\,\% (deflection) and \CsErr\,\% (stress) on average (Fig.~\ref{fig:shear}). Every design evaluation now applies it. All the results below come from this corrected chain. On the critical bays of the final designs, the corrected plate is within \RefResW\,\% (conventional) and \RecResW\,\% (recommended) of the 3D deflection.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_shear_correction.png}
+\caption{3D-to-plate ratios on \NBays{} deck bays: thick, softwood decks on short spans are the most affected.}\label{fig:shear}
+\end{figure}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_verification.png}
+\caption{Verification pyramid. Left: convergence of the plate FEM to the Navier series. Centre: the 3D solid model and the shear-rigid limit, separating shear deformation from lamination theory (birch, 18~mm, $0.4\times0.6$~m bay). Right: modal truncation of the landing model, with the mode-acceleration correction.}\label{fig:ver}
+\end{figure*}
+
+\paragraph{Landing.} The skater is a body mass on a unilateral Hunt--Crossley leg spring (coefficient of restitution 0), which loads the deck's first 12 modes. A residual-flexibility (mode-acceleration) correction recovers the local stress under the wheels that truncated modes would miss. On a rigid floor, the leg model gives peak forces consistent with the $4.74\pm0.46$ body weights measured for ollie landings (Fig.~\ref{fig:impact}). The deck is so much stiffer than the legs that the dynamic stress factor over a quasi-static analysis is \DynFactorRef{} for the conventional deck and \DynFactorSoft{} for a thin deck on widely spaced studs, so no measurable dynamic amplification in either case: the legs, not the deck, set the impact. Halving the RK4 time step changes the peak stress by \DtChange\,\%.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_impact.png}
+\caption{Left: leg model on a rigid floor. Centre and right: contact force and deck deflection during a 1.0~m, 75~kg landing on the conventional deck and on a thin, widely supported deck.}\label{fig:impact}
+\end{figure*}
+
+\paragraph{Reliability and fatigue.} Each design's response is computed on a grid of drop heights (0.1--2~m), skater masses (45--120~kg) and leg stiffnesses. Strength is lognormal (CoV 16\,\%, \emph{Wood Handbook} Table 5-6). The probability that the largest of \NLand{} landings exceeds the strength gives the lifetime reliability index $\beta$, for the deck and the studs as a series system. Fatigue is checked with Miner's rule on a wood S--N line (28\,\% of MOR at $3\times10^7$ cycles, \emph{Wood Handbook} Table 5-17). The constraints are $\beta\ge\BetaT$ (the EN~1990 reference value), a deflection $\le\WLim$~mm under the design landing, and fatigue damage $\le1$.
+
+\section{Digital twin}
+Each physics evaluation (plate FEM, modes, 27 transient landings, reliability) takes seconds. A Gaussian process with an anisotropic Mat\'ern-5/2 kernel predicts it in \GPms~ms and gives its own uncertainty. On \NTest{} held-out designs it reaches $R^2=\GPRbeta$ on $\beta$, against $\GBMRbeta$ for gradient boosting, and classifies \GPAcc\,\% of designs correctly as safe or unsafe (\GBMAcc\,\% for boosting). Its 95\,\% intervals cover \GPCover\,\% of the test points (Fig.~\ref{fig:parity}). Active learning spends simulations where the classification is uncertain (AK-MCS criterion $U=|\mu-\beta_t|/\sigma$). With \ALn{} simulations, it brings the error near the target to \ALnear{}, against \RNDnear{} for Latin-hypercube sampling (Fig.~\ref{fig:al}).
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_parity.png}
+\caption{Surrogate vs full physics on the held-out test set (GP with $\pm1.96\sigma$ bars; gradient boosting in grey).}\label{fig:parity}
+\end{figure*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_active_learning.png}
+\caption{Active learning vs passive sampling at equal simulation budgets.}\label{fig:al}
+\end{figure}
+
+\section{Optimisation and result}
+NSGA-II runs on the surrogate for each (species, number of ribs). The constraints are taken conservatively (GP mean $\mp1.645\sigma$), and the \NPareto{} Pareto points are merged. \NVerified{} proposed designs were re-run with the full physics. The surrogate's mean absolute error on $\beta$ there is \VerMAE{} (max \VerMax). Real builds use catalogue sizes, so the twin then screened all \NCat{} purchasable combinations (standard plywood thicknesses, 2x3/2x4/2x6 studs, spacing on a 25~mm grid) in seconds. \NCatOK{} of them are predicted safe. The \NCatVer{} lightest and least-wood candidates were re-run with the full physics, and all of them passed. I then asked a second question: what is the lightest purchasable design whose reliability is \emph{at least that of the conventional build}? The twin screened the catalogue again, and \NEqVer{} candidates were verified with the physics. The answer, the recommended design (\RecDesign), keeps birch and removes one rib. It uses a slightly thicker deck and fewer, deeper studs (2x6) spaced further apart. The price is a softer, lower-pitched deck: \RecW~mm of deflection instead of \RefW~mm (still within the \WLim~mm limit), and a first frequency of \RecF~Hz instead of \RefF~Hz. Table~\ref{tab:res} and Fig.~\ref{fig:pareto} compare it with the lightest design that meets the target (\LightDesign) and with the least-wood design (\LWDesign).
+
+\begin{table}[h]\centering\small
+\caption{Conventional build vs optimised designs (full physics; deflection and safety factor under the 1.0~m design landing; critical $k_d$ = strength knock-down at which $\beta$ falls to \BetaT).}\label{tab:res}
+\setlength{\tabcolsep}{3.5pt}\begin{tabular}{lrrrr}\toprule
+ & conv. & recomm. & lightest & least wood\\\midrule
+mass [kg] & \RefMass & \RecMass & \LightMass & \LWMass\\
+wood [L] & \RefVol & \RecVol & \LightVol & \LWVol\\
+lifetime $\beta$ & \RefBeta & \RecBeta & \LightBeta & \LWBeta\\
+deflection [mm] & \RefW & \RecW & \LightW & \LWW\\
+safety factor & \RefSF & \RecSF & \LightSF & \LWSF\\
+fatigue dam. & \RefD & \RecD & \LightD & \LWD\\
+$f_1$ [Hz] & \RefF & \RecF & \LightF & \LWF\\
+critical $k_d$ & \CritKDRef & \CritKD & \CritKDLight & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_pareto.png}
+\caption{Left: Pareto front (surrogate) with the physics-verified designs. Right: the GP's map of $\beta$ for the recommended species and frame; solid contour: target $\beta=\BetaT$; dashed: reliability of the conventional build.}\label{fig:pareto}
+\end{figure*}
+
+\section{Limits and what I would do next}
+The conclusions are only as good as the assumptions, so I tested the ones that matter (Fig.~\ref{fig:sens}). The largest one is strength. All the $\beta$ values above assume clear-wood strength, and real plywood and lumber, which contain defects, are weaker. With a strength knock-down factor $k_d$, the conventional build falls to the target at $k_d=\CritKDRef$, the recommended design at $k_d=\CritKD$, and the lightest design already at $k_d=\CritKDLight$. So the absolute values of $\beta$ should not be read as a certification. What is robust is the \emph{comparison}: the recommended design is as safe as today's practice, under every assumption tested, while being lighter. Saving more mass would require measured plywood strength. The 3D model also shows a higher local stress under the wheel than the plate predicts, which is another reason to keep this margin. The model also leaves out moisture, connections (screws), the riding surface, the curvature of the deck and fatigue of the glue lines. The landing loads are a vertical-drop idealisation, and the biomechanical parameters are bracketed, not measured. The next step is experimental: a three-point bending test on plywood strips and an instrumented landing on a prototype deck, to calibrate the twin. Turning such a model into a calibrated digital twin, with sensing and model updating, is what I want to learn next.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\linewidth]{fig_sensitivity.png}
+\caption{Sensitivity of $\beta$ to the main assumptions (grey: conventional; orange: recommended; yellow: lightest design meeting the target; dashed line: target).}\label{fig:sens}
+\end{figure*}
+
+\paragraph{Reproducibility.} \texttt{python run\_all.py} regenerates every number, figure and this report. Sources and assumptions are listed in \texttt{docs/sources.md}.
+
+{\small
+\paragraph{Main references.} USDA FPL, \emph{Wood Handbook}, FPL-GTR-282 (2021) \textbullet{} Reddy, \emph{Mechanics of Laminated Composite Plates and Shells} (2004) \textbullet{} Frederick et al., J.~Appl.~Biomech. 22 (2006) \textbullet{} Hunt \& Crossley, J.~Appl.~Mech. 42 (1975) \textbullet{} EN~1990 Annex~C \textbullet{} Rasmussen \& Williams, \emph{GPML} (2006) \textbullet{} Echard et al., Struct.~Saf. 33 (2011) \textbullet{} Deb et al., IEEE TEC 6 (2002) \textbullet{} Gustafsson \& McBain, JOSS 5 (2020).}
+\end{document}
